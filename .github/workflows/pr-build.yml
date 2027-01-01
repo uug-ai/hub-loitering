@@ -8,7 +8,7 @@ jobs:
     uses: uug-ai/workflows/.github/workflows/pr-build.yml@2f0e9c2719522b008f3fdd53d8bfb6019a3b1e04
     with:
       project: ${{ github.event.repository.name }}
-      go_version: "1.26.11"
+      go_version: "1.26.12"
       go_dir: "."
       go_sum_path: "go.sum"
       docker_context: "."
