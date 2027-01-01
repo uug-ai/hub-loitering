@@ -23,8 +23,8 @@ collection and shows it on the recording's timeline.
 
 ## How it fits the workflow
 
-Build and test with Go 1.26.11 or later. Production images use digest-pinned
-Go 1.26.11 and a static Chainguard runtime; the image is RabbitMQ-only.
+Build and test with Go 1.26.12 or later. Production images use digest-pinned
+Go 1.26.12 and a static Chainguard runtime; the image is RabbitMQ-only.
 
 ```
 classify stage ─▶ (engine) ─dispatch▶ kcloud-loitering-queue.fifo ─▶ hub-loitering

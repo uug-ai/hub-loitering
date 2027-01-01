@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1.7
-FROM golang:1.26.11-bookworm@sha256:dc40a13b61304647ed7e5d581d246b86413dfc29d63c6d018310feb93cd98fc0 AS builder
+FROM golang:1.26.12-bookworm@sha256:d82c8c8dab5c865232fec0667bc1d1e7796800739ec1cac0c9ba88dd744adeb0 AS builder
 
 # RabbitMQ-only image: CGO is off, so github.com/uug-ai/queue compiles its
 # !cgo Kafka stub and no librdkafka or libc is linked or shipped.
@@ -20,7 +20,7 @@ COPY *.go ./
 COPY internal/ ./internal/
 RUN --mount=type=cache,target=/go/pkg/mod,sharing=locked \
     --mount=type=cache,target=/root/.cache/go-build,sharing=locked \
-    test "$(go env GOVERSION)" = go1.26.11 && \
+    test "$(go env GOVERSION)" = go1.26.12 && \
     go build -mod=readonly -trimpath -buildvcs=false \
       -tags timetzdata,netgo -ldflags="-w -buildid=" -o /out/main .
 
@@ -32,7 +32,7 @@ RUN --mount=type=cache,target=/go/pkg/mod,sharing=locked \
     go run golang.org/x/vuln/cmd/govulncheck@v1.9.0 -mode=binary /out/main
 
 # Static, shell-less runtime: CA bundle, /tmp (1777) and the 65532 user only.
-FROM cgr.dev/chainguard/static:latest@sha256:fc42af33e643f20d08baf03cddcc1c02ba57052dfb02edb0d79f3fc47bcea8d9 AS runtime
+FROM cgr.dev/chainguard/static:latest@sha256:9616212efb30553fb3426d2ce6dc82ff0c0199b209052683a76401331b654b80 AS runtime
 
 ARG VERSION=dev
 ARG REVISION=unknown
